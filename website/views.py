@@ -127,7 +127,7 @@ ROLES_HIERARCHY = {
 #     today = date.today()
 
 #     # For regular users
-#     if not current_user.is_admin: 
+#   .is_admin: 
 #         # Simple from_date / to_date logic
 #         people_on_leave_today = Leave.query.filter(
 #             and_(
@@ -219,8 +219,7 @@ def home():
                 continue
         return approved_leaves, people_on_leave_today
 
-    # For regular users
-    if not current_user.is_admin:
+    # For regular users.is_admin:
         approved_leaves, people_on_leave_today = get_people_on_leave()
         return render_template(
             "home.html",
@@ -523,8 +522,7 @@ from datetime import timedelta
 
 @views.route('/attendance_table')
 @login_required
-def attendance_table():
-    if not current_user.is_admin:
+def attendance_table():.is_admin:
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
 
@@ -624,8 +622,7 @@ def detailed_view(user_id, date):
 #request edit attendance time route
 @views.route('/request_edit', methods=['POST'])
 @login_required
-def request_edit():
-    if not current_user.is_admin:
+def request_edit():.is_admin:
         flash("You do not have permission to request edits.", 'error')
         return redirect(url_for('views.home'))
 
@@ -706,8 +703,7 @@ def approve_edit(token):
 # Edit requests management route
 @views.route('/edit_requests')
 @login_required
-def edit_requests():
-    if not current_user.is_admin:
+def edit_requests():.is_admin:
         flash("Unauthorized access.", "error")
         return redirect(url_for('views.home'))
 
@@ -1074,8 +1070,7 @@ def approved_leaves():
 @views.route('/reset_leaves', methods=['GET', 'POST'])
 @login_required
 def reset_leaves():
-    # Only allow extremely specific users
-    if not current_user.is_admin: 
+    # Only allow extremely specific users.is_admin: 
         flash("You do not have permission to reset leaves.", category='error')
         return redirect(url_for('views.home'))
 
@@ -1989,8 +1984,7 @@ def acknowledge_announcement(announcement_id):
 
 @views.route('/announcement-read-status/<int:announcement_id>')
 @login_required
-def read_status(announcement_id):
-    if not current_user.is_admin:
+def read_status(announcement_id):.is_admin:
         flash("Access denied.", "danger")
         return redirect(url_for('views.announcements'))
 
@@ -2192,7 +2186,7 @@ def profile(user_id):
                 new_document = Document(user_id=user.id, filename=doc_url, document_type=document_type)
                 user.documents.append(new_document)
                 db.session.add(new_document)
-        if current_user.email in ['sumana@nadiya.in', 'maneesh@nadiya.in']:  # Same HR check
+        if current_user.is_admin # Same HR check
             user.blood_grp = request.form.get('blood_grp')  # NEW
             user.emergency_contact = request.form.get('emergency_contact')  # NEW
             user.ifsc = request.form.get('ifsc')
@@ -2250,8 +2244,7 @@ def upload():
 #########################################################################################################################################################
 @views.route('/misc-category')
 @login_required
-def misc_category():
-    if not current_user.is_admin:
+def misc_category():.is_admin:
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
     return render_template('misc_category.html', user=current_user)
@@ -2288,8 +2281,7 @@ from sqlalchemy import func
 
 @views.route('/display_compoff', methods=['GET'])
 @login_required
-def display_compoff():
-    if not current_user.is_admin: 
+def display_compoff():.is_admin: 
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
 
@@ -2323,8 +2315,7 @@ def display_compoff():
 
 @views.route('/assign_roles', methods=['GET', 'POST'])
 @login_required
-def assign_roles():
-    if not current_user.is_admin: 
+def assign_roles():.is_admin: 
         flash('You do not have permission to access this page.', 'error')
         return redirect(url_for('views.home'))
 
@@ -2804,8 +2795,7 @@ def exit_report_view(user_id, date):
 
 @views.route('/manual_attendance', methods=['GET', 'POST'])
 @login_required
-def manual_attendance():
-    if not current_user.is_admin: 
+def manual_attendance():.is_admin: 
         flash("Access denied: Admin access only.", "danger")
         return redirect(url_for('views.home'))
     if request.method == 'POST':
@@ -2855,7 +2845,7 @@ def manual_attendance():
 
         return redirect(url_for('views.manual_attendance'))
 
-    users = User.query.all() if current_user.email in ['sumana@nadiya.in', 'maneesh@nadiya.in'] else [current_user]
+    users = User.query.all() if current_user.is_admin
     return render_template("manual_attendance.html", users=users)
 
 from sqlalchemy.orm import joinedload
@@ -3004,8 +2994,7 @@ def acknowledge_hr_policy(policy_id):
 
 @views.route('/hr-policy-read-status/<int:policy_id>')
 @login_required
-def hr_policy_read_status(policy_id):
-    if not current_user.is_admin: 
+def hr_policy_read_status(policy_id):.is_admin: 
         flash("Access denied.", "danger")
         return redirect(url_for('views.hr_policies'))
 
@@ -3024,8 +3013,7 @@ def hr_policy_read_status(policy_id):
 @views.route('/manage_responsibilities', methods=['GET', 'POST'])
 @login_required
 def manage_responsibilities():
-    # Access Restriction
-    if not current_user.is_admin: 
+    # Access Restriction.is_admin: 
         abort(403)
 
     # Get role if selected via GET or POST
@@ -3064,8 +3052,7 @@ def manage_responsibilities():
 
 @views.route('/responsibilities')
 @login_required
-def view_responsibilities():
-    if not current_user.role:
+def view_responsibilities():.role:
         flash("Your role is not defined in the system.", "warning")
         return redirect(url_for('views.dashboard'))  # or any appropriate fallback
 
@@ -3079,7 +3066,7 @@ def view_responsibilities():
 @views.route('/generate_payslip', methods=['GET', 'POST'])
 @login_required
 def generate_payslip():
-    if current_user.email != "hampalisharu@gmail.com":
+    if current_user.is_admin:
         flash("Access denied.", category='error')
         return redirect(url_for('views.home'))
 
@@ -3214,7 +3201,7 @@ def my_payslips():
 @views.route('/view_all_payslips')
 @login_required
 def view_all_payslips():
-    if current_user.email != "hampalisharu@gmail.com":
+    if current_user.is_admin:
         flash("Access denied.", category='error')
         return redirect(url_for('views.home'))
 

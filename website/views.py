@@ -127,7 +127,7 @@ ROLES_HIERARCHY = {
 #     today = date.today()
 
 #     # For regular users
-#     if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in", "support@nadiya.in"]:
+#     if not current_user.is_admin: 
 #         # Simple from_date / to_date logic
 #         people_on_leave_today = Leave.query.filter(
 #             and_(
@@ -220,7 +220,7 @@ def home():
         return approved_leaves, people_on_leave_today
 
     # For regular users
-    if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in", "support@nadiya.in", "accounts@nadiya.in"]:
+    if not current_user.is_admin:
         approved_leaves, people_on_leave_today = get_people_on_leave()
         return render_template(
             "home.html",
@@ -524,7 +524,7 @@ from datetime import timedelta
 @views.route('/attendance_table')
 @login_required
 def attendance_table():
-    if current_user.email not in ['sumana@nadiya.in', 'maneesh@nadiya.in', 'support@nadiya.in', "accounts@nadiya.in"]:
+    if not current_user.is_admin:
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
 
@@ -625,7 +625,7 @@ def detailed_view(user_id, date):
 @views.route('/request_edit', methods=['POST'])
 @login_required
 def request_edit():
-    if current_user.email != 'sumana@nadiya.in':
+    if not current_user.is_admin:
         flash("You do not have permission to request edits.", 'error')
         return redirect(url_for('views.home'))
 
@@ -707,7 +707,7 @@ def approve_edit(token):
 @views.route('/edit_requests')
 @login_required
 def edit_requests():
-    if current_user.email not in ['maneesh@nadiya.in', 'hampalisharu@gmail.com']:
+    if not current_user.is_admin:
         flash("Unauthorized access.", "error")
         return redirect(url_for('views.home'))
 
@@ -1075,7 +1075,7 @@ def approved_leaves():
 @login_required
 def reset_leaves():
     # Only allow extremely specific users
-    if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in"]:
+    if not current_user.is_admin: 
         flash("You do not have permission to reset leaves.", category='error')
         return redirect(url_for('views.home'))
 
@@ -1990,7 +1990,7 @@ def acknowledge_announcement(announcement_id):
 @views.route('/announcement-read-status/<int:announcement_id>')
 @login_required
 def read_status(announcement_id):
-    if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in", "support@nadiya.in"]:
+    if not current_user.is_admin:
         flash("Access denied.", "danger")
         return redirect(url_for('views.announcements'))
 
@@ -2083,7 +2083,7 @@ docs = UploadSet('docs', ('pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'))
 @login_required
 
 def create_user():
-    if current_user.email in ["sumana@nadiya.in", "maneesh@nadiya.in"]:
+    if current_user.is_admin:
         users = User.query.all()
         return render_template('create_user.html', users=users)
     return redirect(url_for('views.home'))
@@ -2251,7 +2251,7 @@ def upload():
 @views.route('/misc-category')
 @login_required
 def misc_category():
-    if current_user.email != "sumana@nadiya.in" and current_user.email!= 'maneesh@nadiya.in' and current_user.email!= 'support@nadiya.in':
+    if not current_user.is_admin:
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
     return render_template('misc_category.html', user=current_user)
@@ -2289,12 +2289,7 @@ from sqlalchemy import func
 @views.route('/display_compoff', methods=['GET'])
 @login_required
 def display_compoff():
-    if current_user.email not in [
-        "sumana@nadiya.in",
-        "maneesh@nadiya.in",
-        "support@nadiya.in",
-        "accounts@nadiya.in"
-    ]:
+    if not current_user.is_admin: 
         flash("You do not have permission to view this page.", category='error')
         return redirect(url_for('views.home'))
 
@@ -2329,7 +2324,7 @@ def display_compoff():
 @views.route('/assign_roles', methods=['GET', 'POST'])
 @login_required
 def assign_roles():
-    if current_user.email not in ['sumana@nadiya.in', 'maneesh@nadiya.in']:
+    if not current_user.is_admin: 
         flash('You do not have permission to access this page.', 'error')
         return redirect(url_for('views.home'))
 
@@ -2810,7 +2805,7 @@ def exit_report_view(user_id, date):
 @views.route('/manual_attendance', methods=['GET', 'POST'])
 @login_required
 def manual_attendance():
-    if current_user.email not in ['sumana@nadiya.in', 'maneesh@nadiya.in']:
+    if not current_user.is_admin: 
         flash("Access denied: Admin access only.", "danger")
         return redirect(url_for('views.home'))
     if request.method == 'POST':
@@ -3010,7 +3005,7 @@ def acknowledge_hr_policy(policy_id):
 @views.route('/hr-policy-read-status/<int:policy_id>')
 @login_required
 def hr_policy_read_status(policy_id):
-    if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in", "support@nadiya.in"]:
+    if not current_user.is_admin: 
         flash("Access denied.", "danger")
         return redirect(url_for('views.hr_policies'))
 
@@ -3030,7 +3025,7 @@ def hr_policy_read_status(policy_id):
 @login_required
 def manage_responsibilities():
     # Access Restriction
-    if current_user.email not in ["sumana@nadiya.in", "maneesh@nadiya.in"]:
+    if not current_user.is_admin: 
         abort(403)
 
     # Get role if selected via GET or POST

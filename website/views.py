@@ -3084,7 +3084,7 @@ def view_responsibilities():
 @views.route('/generate_payslip', methods=['GET', 'POST'])
 @login_required
 def generate_payslip():
-    if current_user.email != "sumana@nadiya.in":
+    if current_user.email != "hampalisharu@gmail.com":
         flash("Access denied.", category='error')
         return redirect(url_for('views.home'))
 
@@ -3219,7 +3219,7 @@ def my_payslips():
 @views.route('/view_all_payslips')
 @login_required
 def view_all_payslips():
-    if current_user.email != "sumana@nadiya.in":
+    if current_user.email != "hampalisharu@gmail.com" :
         flash("Access denied.", category='error')
         return redirect(url_for('views.home'))
 

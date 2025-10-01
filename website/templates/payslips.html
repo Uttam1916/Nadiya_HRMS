@@ -9,7 +9,7 @@
   </tr>
   {% for slip in payslips %}
   <tr>
-    <td>{{ slip.salary_month.strftime('%B %Y') }}</td>
+    <td>{{ slip.month }} {{ slip.year }}</td>
     <td>{{ slip.net_salary }}</td>
     <td>{{ slip.basic }}</td>
     <td>{{ slip.hra }}</td>

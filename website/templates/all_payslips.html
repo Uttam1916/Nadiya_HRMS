@@ -14,7 +14,7 @@
     <tbody>
       {% for p in payslips %}
       <tr>
-        <td>{{ p.salary_month.strftime('%B %Y') }}</td>
+        <td>{{ p.month }} {{ p.year }}</td>
         <td>{{ p.basic }}</td>
         <td>{{ p.hra }}</td>
         <td>{{ p.net_salary }}</td>

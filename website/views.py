@@ -3212,9 +3212,10 @@ def my_payslips():
     last_12_months = datetime.now().date().replace(day=1)
     payslips = Payslip.query.filter(
         Payslip.employee_email == current_user.email,
-        extract('year', Payslip.salary_month) >= last_12_months.year - 1
-    ).order_by(Payslip.salary_month.desc()).all()
+        (Payslip.year >= last_12_months.year - 1)
+    ).order_by(Payslip.year.desc(), Payslip.month.desc()).all()
     return render_template('payslips.html', payslips=payslips)
+
 
 @views.route('/view_all_payslips')
 @login_required
@@ -3223,7 +3224,7 @@ def view_all_payslips():
         flash("Access denied.", category='error')
         return redirect(url_for('views.home'))
 
-    payslips = Payslip.query.order_by(Payslip.salary_month.desc()).all()
+    payslips = Payslip.query.order_by(Payslip.year.desc(), Payslip.month.desc()).all()
     return render_template('all_payslips.html', payslips=payslips)
 
 

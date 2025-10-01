@@ -27,7 +27,7 @@ class User(db.Model, UserMixin):
     bank_name = db.Column(db.String(15), nullable=True) 
     branch = db.Column(db.String(15), nullable=True)
     acc_no = db.Column(db.String(15), nullable=True)  
-    
+    is_admin = db.Column(db.Boolean, default=False)
 
     documents = db.relationship('Document', backref='user', lazy=True)
     attendances = db.relationship('Attendance', backref='user', lazy=True)

@@ -11,13 +11,13 @@ load_dotenv()
 import os
 from .oauth import oauth, configure_oauth
 from flask_cors import CORS
-
+from flask_migrate import Migrate
 
 
 db = SQLAlchemy()
 DB_NAME = "database.db"
 mail = Mail()
-
+migrate = Migrate()
 
 
 
@@ -29,7 +29,7 @@ def create_app():
      supports_credentials=True,
      origins=["https://high-essence-464010-f6.web.app"])
 
-
+    
     # General config
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('SQLALCHEMY_DATABASE_URI')
@@ -64,6 +64,7 @@ def create_app():
 
 
     db.init_app(app)
+    migrate.init_app(app, db)
 
     photos = UploadSet('photos', IMAGES)
     docs = UploadSet('docs', DOCUMENTS)
@@ -257,9 +258,9 @@ def create_app():
     return app
 
 
-# def create_database(app):
-#     if not path.exists('website/' + DB_NAME):
-#         db.create_all(app=app)
-#         print('Created Database!')
+def create_database(app):
+     if not path.exists('website/' + DB_NAME):
+         db.create_all(app=app)
+         print('Created Database!')
 
 
